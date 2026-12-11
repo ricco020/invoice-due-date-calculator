@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoice Due Date and Late Payment Interest Calculator (Net 30, EOM, 2/10 Net 30)</title>
+<meta name="description" content="Free calculator: get the exact due date of an invoice for Net 7 to Net 90, EOM and 2/10 Net 30 terms, the early payment discount deadline, and the late payment interest owed. Runs in your browser.">
+<link rel="canonical" href="https://ricco020.github.io/invoice-due-date-calculator/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16302b;--paper:#f3f7ef;--rule:#bcd3c2;--red:#c2412d;--gold:#a87b1f}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.6 "Work Sans",Georgia,serif;background:var(--paper) repeating-linear-gradient(0deg,transparent 0 31px,#e2ecdf 31px 32px)}
+main{max-width:780px;margin:0 auto;padding:44px 20px 64px;border-left:3px double var(--red);background:linear-gradient(90deg,rgba(243,247,239,.92),rgba(243,247,239,.75))}
+h1{font:400 clamp(34px,6.5vw,54px)/1.02 "Instrument Serif",serif;margin:0 0 14px}
+h1 em{color:var(--red)}
+h2{font:400 30px/1.15 "Instrument Serif",serif;margin:40px 0 8px}
+.lead{max-width:62ch;font-size:18px}
+.card{background:#fff;border:1.5px solid var(--ink);padding:22px 22px 14px;margin:26px 0;box-shadow:0 1px 0 var(--rule),8px 8px 0 -1px var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 18px}
+label{font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:4px}
+input,select{width:100%;font:inherit;padding:9px 10px;border:1.5px solid var(--ink);background:#fbfdf9}
+.out{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--rule);padding:8px 0}
+.row b{font:500 16px "JetBrains Mono",monospace;text-align:right}
+.big b{color:var(--red);font-size:19px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:400 19px "Instrument Serif",serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--red)}
+.app{border-left:5px solid var(--gold);padding:8px 0 8px 16px;margin-top:34px}
+</style>
+</head>
+<body><main>
+<h1>Invoice <em>due date</em> &amp; late interest calculator</h1>
+<p class="lead">Enter the invoice date and the payment terms you agreed with your client. You get the exact due date, the early payment discount deadline when there is one, and the interest you can claim if the invoice is paid late. Nothing is sent anywhere: the maths runs in your browser.</p>
+
+<div class="card">
+<div class="grid">
+<div><label for="d">Invoice date</label><input type="date" id="d"></div>
+<div><label for="t">Payment terms</label>
+<select id="t">
+<option value="0">Due on receipt</option>
+<option value="7">Net 7</option><option value="10">Net 10</option><option value="14">Net 14</option><option value="15">Net 15</option>
+<option value="30" selected>Net 30</option><option value="45">Net 45</option><option value="60">Net 60</option><option value="90">Net 90</option>
+<option value="eom">EOM (end of month)</option>
+<option value="net30eom">Net 30 EOM</option>
+<option value="2/10">2/10 Net 30</option>
+<option value="1/10">1/10 Net 30</option>
+</select></div>
+<div><label for="a">Invoice total</label><input type="number" id="a" value="1000" min="0" step="0.01"></div>
+<div><label for="p">Paid on (optional)</label><input type="date" id="p"></div>
+<div><label for="r">Late interest, % per year</label><input type="number" id="r" value="12" min="0" step="0.01"></div>
+</div>
+<div class="out" id="out"></div>
+<p class="note">Interest is simple interest, counted per day on a 365-day year from the day after the due date until the payment date (or today if no payment date is set).</p>
+</div>
+
+<h2>What the common terms mean</h2>
+<table>
+<tr><th>Term</th><th>Due date</th></tr>
+<tr><td>Due on receipt</td><td>The invoice date itself.</td></tr>
+<tr><td>Net 30</td><td>30 calendar days after the invoice date. Net 7, 15, 45, 60 and 90 work the same way.</td></tr>
+<tr><td>EOM</td><td>The last day of the month the invoice is dated in.</td></tr>
+<tr><td>Net 30 EOM</td><td>30 days after the end of the invoice month.</td></tr>
+<tr><td>2/10 Net 30</td><td>Full amount due in 30 days, but the client may deduct 2 % if they pay within 10 days.</td></tr>
+</table>
+
+<h2>How much late interest can you charge?</h2>
+<p>It depends on your contract and on where you and your client are. Two rules worth knowing for business to business invoices:</p>
+<ul>
+<li><b>European Union</b> (Late Payment Directive 2011/7/EU): unless the contract says otherwise, statutory interest is the central bank reference rate plus at least 8 percentage points, plus a fixed compensation of at least EUR 40 per late invoice.</li>
+<li><b>United Kingdom</b> (Late Payment of Commercial Debts (Interest) Act 1998): 8 % above the Bank of England base rate, plus a fixed sum of GBP 40, 70 or 100 depending on the size of the debt.</li>
+</ul>
+<p class="note">In the United States and elsewhere the rate is set by the contract and by state or national law, often with a usury cap. Write the rate and the terms on the invoice itself: a late fee you never announced is much harder to claim. This page is a calculator, not legal advice.</p>
+
+<div class="app">
+<p><b>Writing the invoice on your phone?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.invoicemaker&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Ddue-date-calculator">Invoice Maker for Android</a> lets you set the due date and your payment terms on each invoice, add tax and discounts, and send it as a PDF. It also does estimates, receipts and purchase orders.</p>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const iso=d=>d.toISOString().slice(0,10);
+const add=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x};
+const eom=d=>new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0));
+const fmt=d=>d.toLocaleDateString(undefined,{weekday:'short',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
+const money=v=>v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=new Date();$('d').value=iso(new Date(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())));
+function run(){
+ const d=new Date($('d').value+'T00:00:00Z');if(isNaN(d))return;
+ const t=$('t').value,amt=parseFloat($('a').value)||0,rate=parseFloat($('r').value)||0;
+ let due,disc=null,pct=0;
+ if(t==='eom')due=eom(d);else if(t==='net30eom')due=add(eom(d),30);
+ else if(t.includes('/')){pct=parseFloat(t);disc=add(d,10);due=add(d,30)}
+ else due=add(d,parseInt(t,10));
+ const n=new Date();const ref=$('p').value?new Date($('p').value+'T00:00:00Z'):new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()));
+ const late=Math.max(0,Math.round((ref-due)/864e5));
+ const interest=amt*rate/100*late/365;
+ let h=`<div class="row big"><span>Due date</span><b>${fmt(due)}</b></div>`;
+ h+=`<div class="row"><span>Days from invoice date</span><b>${Math.round((due-d)/864e5)}</b></div>`;
+ if(disc)h+=`<div class="row"><span>Pay by ${fmt(disc)} to deduct ${pct} %</span><b>${money(amt*(1-pct/100))}</b></div>`;
+ h+=`<div class="row"><span>Days late ${$('p').value?'at payment':'as of today'}</span><b>${late}</b></div>`;
+ h+=`<div class="row"><span>Late interest at ${rate} %/year</span><b>${money(interest)}</b></div>`;
+ h+=`<div class="row big"><span>Total to claim</span><b>${money(amt+interest)}</b></div>`;
+ $('out').innerHTML=h;
+}
+['d','t','a','p','r'].forEach(i=>$(i).addEventListener('input',run));run();
+</script>
+</body></html>
