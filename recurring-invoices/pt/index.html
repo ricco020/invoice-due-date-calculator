@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faturamento recorrente: calendário de faturas mensais ou semanais e vencimentos</title>
+<meta name="description" content="Planeje o faturamento recorrente: data de cada fatura mensal ou semanal, vencimento, regra de fim de mês (31, 30, 28) e total faturado.">
+<link rel="canonical" href="https://ricco020.github.io/invoice-due-date-calculator/recurring-invoices/pt/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/invoice-due-date-calculator/recurring-invoices/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/invoice-due-date-calculator/recurring-invoices/fr/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/invoice-due-date-calculator/recurring-invoices/de/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/invoice-due-date-calculator/recurring-invoices/es/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/invoice-due-date-calculator/recurring-invoices/it/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/invoice-due-date-calculator/recurring-invoices/pt/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/invoice-due-date-calculator/recurring-invoices/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16302b;--paper:#f3f7ef;--rule:#bcd3c2;--red:#c2412d;--gold:#a87b1f}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.6 "Work Sans",Georgia,serif;background:var(--paper) repeating-linear-gradient(0deg,transparent 0 31px,#e2ecdf 31px 32px)}
+main{max-width:780px;margin:0 auto;padding:44px 20px 64px;border-left:3px double var(--red);background:linear-gradient(90deg,rgba(243,247,239,.92),rgba(243,247,239,.75))}
+h1{font:400 clamp(34px,6.5vw,54px)/1.02 "Instrument Serif",serif;margin:0 0 14px}
+h1 em{color:var(--red)}
+h2{font:400 30px/1.15 "Instrument Serif",serif;margin:40px 0 8px}
+.lead{max-width:62ch;font-size:18px}
+.card{background:#fff;border:1.5px solid var(--ink);padding:22px 22px 14px;margin:26px 0;box-shadow:0 1px 0 var(--rule),8px 8px 0 -1px var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 18px}
+.items{display:grid;grid-template-columns:1fr 90px 120px;gap:8px 12px;margin-bottom:16px}
+label{font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:4px}
+input,select{width:100%;font:inherit;padding:9px 10px;border:1.5px solid var(--ink);background:#fbfdf9}
+.out{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 26px}
+.out h3{font:400 22px "Instrument Serif",serif;margin:6px 0 2px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--rule);padding:7px 0}
+.row b{font:500 16px "JetBrains Mono",monospace;text-align:right}
+.big b{color:var(--red);font-size:19px}
+.diff{margin-top:14px;padding:10px 14px;border:1.5px dashed var(--gold);font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:400 19px "Instrument Serif",serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--red)}
+.app{border-left:5px solid var(--gold);padding:8px 0 8px 16px;margin-top:34px}
+.inv{display:grid;grid-template-columns:1.3fr 110px 150px 70px;gap:8px 12px;margin-bottom:16px}
+.mail{white-space:pre-wrap;font:15px/1.5 "JetBrains Mono",monospace;background:#fbfdf9;border:1.5px dashed var(--rule);padding:12px}
+</style>
+</head>
+<body><main>
+<p class="note"><a href="../../pt/">Vencimento e juros de mora</a> · Faturamento recorrente · <a href="../">English</a></p>
+<h1>Calendário de <em>faturamento recorrente</em></h1>
+<p class="lead">Fatura o mesmo cliente toda semana ou todo mês? Informe a data da primeira fatura e o prazo de pagamento: o planejador lista a data de cada fatura da série e o vencimento, para saber quando enviar e quando esperar o pagamento.</p>
+<div class="card">
+<div class="grid">
+<div><label for="d">Data da primeira fatura</label><input id="d" type="date" value="2027-01-31"></div>
+<div><label for="f">Frequência</label><select id="f"><option value="m">Mensal</option><option value="w">Semanal</option></select></div>
+<div><label for="t">Prazo de pagamento (dias)</label><input id="t" type="number" min="0" max="365" value="30"></div>
+<div><label for="n">Faturas a mostrar</label><input id="n" type="number" min="1" max="60" value="12"></div>
+<div><label for="a">Valor por fatura</label><input id="a" type="number" min="0" step="0.01" value="500"></div>
+</div>
+<table style="margin-top:18px"><thead><tr><th>#</th><th>Data da fatura</th><th>Vencimento</th></tr></thead><tbody id="out"></tbody></table>
+<div class="diff" id="sum"></div>
+</div>
+<h2>A regra de fim de mês</h2>
+<p>Uma fatura mensal mantém o dia do mês. Quando o mês seguinte é mais curto, ela passa para o último dia desse mês: a uma fatura de 31 de janeiro segue uma de 28 de fevereiro (29 em ano bissexto). Cada fatura é datada a partir da anterior, por isso depois de um mês curto a série fica nesse dia: 31 de janeiro, 28 de fevereiro, 28 de março, 28 de abril. Para manter o mesmo dia o ano todo, comece a série entre o dia 1 e o dia 28. Faturas semanais somam 7 dias.</p>
+<p>O vencimento mantém o mesmo prazo da primeira fatura: com 30 dias, cada fatura vence 30 dias após a própria data, qualquer que seja a duração do mês. Prazo 0 significa à vista.</p>
+<p class="note">Fatura já vencida? <a href="../../payment-reminders/pt/">Planeje os lembretes</a> em 1, 7 e 14 dias. Desconto e imposto: <a href="../../discount-tax/pt/">desconto antes ou depois do imposto</a>.</p>
+<div class="app">
+<p><b>Fatura clientes fixos pelo celular?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.invoicemaker&amp;hl=pt&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Drecurring-invoices-pt">Invoice Maker para Android</a> segue exatamente este calendário: marque uma fatura como semanal ou mensal e, em cada data, a próxima é criada sozinha com o mesmo cliente, itens, imposto e prazo, numerada e pronta para enviar em PDF. A primeira fatura recorrente é grátis, depois as faturas recorrentes automáticas fazem parte do Pro.</p>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const pad=x=>String(x).padStart(2,"0");
+const iso=d=>d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate());
+const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const show=d=>d.toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+function next(d,f){if(f==="w")return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+7));const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+2,0)).getUTCDate();return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,Math.min(d.getUTCDate(),last)))}
+function series(start,f,terms,n){const out=[];let d=start;for(let k=0;k<n;k++){out.push([d,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+terms))]);d=next(d,f)}return out}
+const SD={"sum": "{n} faturas de {a} a {b}, {t} faturados no total, último pagamento previsto {c}.", "r": "à vista", "d": "em {d}", "m": " {m} delas caem num dia diferente da primeira (regra de fim de mês).", "loc": "pt-BR"};
+function SUMT(n,S,t,a,moved,f){const tot=(a*n).toLocaleString(SD.loc,{minimumFractionDigits:2,maximumFractionDigits:2});const c=t===0?SD.r:SD.d.replace("{d}",show(S[n-1][1]));let x=SD.sum.replace("{n}",n).replace("{a}",show(S[0][0])).replace("{b}",show(S[n-1][0])).replace("{t}",tot).replace("{c}",c);if(f==="m"&&moved)x+=SD.m.replace("{m}",moved);return x}
+function run(){const p=($("d").value||"2027-01-31").split("-").map(Number);if(p.length<3||!p[0])return;const start=new Date(Date.UTC(p[0],p[1]-1,p[2]));const f=$("f").value,t=Math.max(0,Math.min(365,parseInt($("t").value,10)||0)),n=Math.max(1,Math.min(60,parseInt($("n").value,10)||12)),a=Math.max(0,parseFloat($("a").value)||0);
+const S=series(start,f,t,n);$("out").innerHTML=S.map(([i,d],k)=>"<tr><td>"+(k+1)+"</td><td>"+show(i)+"</td><td>"+(t===0?"À vista":show(d))+"</td></tr>").join("");
+const moved=S.filter(([i])=>i.getUTCDate()!==start.getUTCDate()).length;
+$("sum").textContent=SUMT(n,S,t,a,moved,f)}
+["d","f","t","n","a"].forEach(id=>$(id).addEventListener("input",run));run();
+if(typeof module!=="undefined")module.exports={next,series,iso};
+</script>
+</body>
+</html>

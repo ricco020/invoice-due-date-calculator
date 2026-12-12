@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facturation récurrente : calendrier des factures mensuelles ou hebdomadaires et échéances</title>
+<meta name="description" content="Planifiez une facturation récurrente : date de chaque facture mensuelle ou hebdomadaire, échéance de chacune, règle de fin de mois (31, 30, 28) et total facturé.">
+<link rel="canonical" href="https://ricco020.github.io/invoice-due-date-calculator/recurring-invoices/fr/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/invoice-due-date-calculator/recurring-invoices/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/invoice-due-date-calculator/recurring-invoices/fr/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/invoice-due-date-calculator/recurring-invoices/de/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/invoice-due-date-calculator/recurring-invoices/es/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/invoice-due-date-calculator/recurring-invoices/it/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/invoice-due-date-calculator/recurring-invoices/pt/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/invoice-due-date-calculator/recurring-invoices/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16302b;--paper:#f3f7ef;--rule:#bcd3c2;--red:#c2412d;--gold:#a87b1f}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.6 "Work Sans",Georgia,serif;background:var(--paper) repeating-linear-gradient(0deg,transparent 0 31px,#e2ecdf 31px 32px)}
+main{max-width:780px;margin:0 auto;padding:44px 20px 64px;border-left:3px double var(--red);background:linear-gradient(90deg,rgba(243,247,239,.92),rgba(243,247,239,.75))}
+h1{font:400 clamp(34px,6.5vw,54px)/1.02 "Instrument Serif",serif;margin:0 0 14px}
+h1 em{color:var(--red)}
+h2{font:400 30px/1.15 "Instrument Serif",serif;margin:40px 0 8px}
+.lead{max-width:62ch;font-size:18px}
+.card{background:#fff;border:1.5px solid var(--ink);padding:22px 22px 14px;margin:26px 0;box-shadow:0 1px 0 var(--rule),8px 8px 0 -1px var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 18px}
+.items{display:grid;grid-template-columns:1fr 90px 120px;gap:8px 12px;margin-bottom:16px}
+label{font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:4px}
+input,select{width:100%;font:inherit;padding:9px 10px;border:1.5px solid var(--ink);background:#fbfdf9}
+.out{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 26px}
+.out h3{font:400 22px "Instrument Serif",serif;margin:6px 0 2px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--rule);padding:7px 0}
+.row b{font:500 16px "JetBrains Mono",monospace;text-align:right}
+.big b{color:var(--red);font-size:19px}
+.diff{margin-top:14px;padding:10px 14px;border:1.5px dashed var(--gold);font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:400 19px "Instrument Serif",serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--red)}
+.app{border-left:5px solid var(--gold);padding:8px 0 8px 16px;margin-top:34px}
+.inv{display:grid;grid-template-columns:1.3fr 110px 150px 70px;gap:8px 12px;margin-bottom:16px}
+.mail{white-space:pre-wrap;font:15px/1.5 "JetBrains Mono",monospace;background:#fbfdf9;border:1.5px dashed var(--rule);padding:12px}
+</style>
+</head>
+<body><main>
+<p class="note"><a href="../../fr/">Date d’échéance et pénalités de retard</a> · Facturation récurrente · <a href="../">English</a></p>
+<h1>Calendrier de <em>facturation récurrente</em></h1>
+<p class="lead">Vous facturez le même client chaque semaine ou chaque mois ? Saisissez la date de la première facture et votre délai de paiement : le planificateur liste la date de chaque facture de la série et son échéance, pour savoir quand envoyer et quand attendre le paiement.</p>
+<div class="card">
+<div class="grid">
+<div><label for="d">Date de la première facture</label><input id="d" type="date" value="2027-01-31"></div>
+<div><label for="f">Fréquence</label><select id="f"><option value="m">Mensuelle</option><option value="w">Hebdomadaire</option></select></div>
+<div><label for="t">Délai de paiement (jours)</label><input id="t" type="number" min="0" max="365" value="30"></div>
+<div><label for="n">Factures à afficher</label><input id="n" type="number" min="1" max="60" value="12"></div>
+<div><label for="a">Montant par facture</label><input id="a" type="number" min="0" step="0.01" value="500"></div>
+</div>
+<table style="margin-top:18px"><thead><tr><th>#</th><th>Date de facture</th><th>Échéance</th></tr></thead><tbody id="out"></tbody></table>
+<div class="diff" id="sum"></div>
+</div>
+<h2>La règle de fin de mois</h2>
+<p>Une facture mensuelle garde son jour du mois. Quand le mois suivant est plus court, elle passe au dernier jour de ce mois : une facture du 31 janvier est suivie d’une facture le 28 février (29 les années bissextiles). Chaque facture est datée à partir de la précédente : après un mois court, la série reste sur ce jour (31 janvier, 28 février, 28 mars, 28 avril). Pour garder le même jour toute l’année, démarrez la série entre le 1er et le 28. Les factures hebdomadaires ajoutent simplement 7 jours.</p>
+<p>L’échéance garde le même délai que la première facture : à 30 jours, chaque facture est due 30 jours après sa propre date, quelle que soit la longueur du mois. Un délai de 0 signifie paiement à réception.</p>
+<p class="note">Facture déjà en retard ? <a href="../../payment-reminders/fr/">Planifiez vos relances</a> à 1, 7 et 14 jours. Remise et TVA : <a href="../../discount-tax/fr/">remise avant ou après TVA</a>.</p>
+<div class="app">
+<p><b>Vous facturez des clients réguliers depuis votre téléphone ?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.invoicemaker&amp;hl=fr&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Drecurring-invoices-fr">Invoice Maker pour Android</a> suit exactement ce calendrier : marquez une facture hebdomadaire ou mensuelle et, à chaque date, la suivante se crée seule avec le même client, les mêmes lignes, la TVA et le délai, numérotée et prête à envoyer en PDF. La première facture récurrente est gratuite, les factures récurrentes automatiques font ensuite partie de Pro.</p>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const pad=x=>String(x).padStart(2,"0");
+const iso=d=>d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate());
+const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const show=d=>d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+function next(d,f){if(f==="w")return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+7));const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+2,0)).getUTCDate();return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,Math.min(d.getUTCDate(),last)))}
+function series(start,f,terms,n){const out=[];let d=start;for(let k=0;k<n;k++){out.push([d,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+terms))]);d=next(d,f)}return out}
+const SD={"sum": "{n} factures du {a} au {b}, {t} facturés au total, dernier paiement attendu {c}.", "r": "à réception", "d": "le {d}", "m": " {m} d’entre elles tombent un autre jour que la première (règle de fin de mois).", "loc": "fr-FR"};
+function SUMT(n,S,t,a,moved,f){const tot=(a*n).toLocaleString(SD.loc,{minimumFractionDigits:2,maximumFractionDigits:2});const c=t===0?SD.r:SD.d.replace("{d}",show(S[n-1][1]));let x=SD.sum.replace("{n}",n).replace("{a}",show(S[0][0])).replace("{b}",show(S[n-1][0])).replace("{t}",tot).replace("{c}",c);if(f==="m"&&moved)x+=SD.m.replace("{m}",moved);return x}
+function run(){const p=($("d").value||"2027-01-31").split("-").map(Number);if(p.length<3||!p[0])return;const start=new Date(Date.UTC(p[0],p[1]-1,p[2]));const f=$("f").value,t=Math.max(0,Math.min(365,parseInt($("t").value,10)||0)),n=Math.max(1,Math.min(60,parseInt($("n").value,10)||12)),a=Math.max(0,parseFloat($("a").value)||0);
+const S=series(start,f,t,n);$("out").innerHTML=S.map(([i,d],k)=>"<tr><td>"+(k+1)+"</td><td>"+show(i)+"</td><td>"+(t===0?"À réception":show(d))+"</td></tr>").join("");
+const moved=S.filter(([i])=>i.getUTCDate()!==start.getUTCDate()).length;
+$("sum").textContent=SUMT(n,S,t,a,moved,f)}
+["d","f","t","n","a"].forEach(id=>$(id).addEventListener("input",run));run();
+if(typeof module!=="undefined")module.exports={next,series,iso};
+</script>
+</body>
+</html>
