@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rabatt auf der Rechnung: vor oder nach der Mehrwertsteuer? Kostenloser Rechner</title>
+<meta name="description" content="Rechnung mit Rabatt in Prozent oder als Betrag, abgezogen vor der MwSt. (EU-Regel) oder danach: Rechner mit der genauen Differenz bei Gesamtbetrag und Steuer.">
+<link rel="canonical" href="https://ricco020.github.io/invoice-due-date-calculator/discount-tax/de/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/invoice-due-date-calculator/discount-tax/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/invoice-due-date-calculator/discount-tax/fr/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/invoice-due-date-calculator/discount-tax/de/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/invoice-due-date-calculator/discount-tax/es/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/invoice-due-date-calculator/discount-tax/it/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/invoice-due-date-calculator/discount-tax/pt/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/invoice-due-date-calculator/discount-tax/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16302b;--paper:#f3f7ef;--rule:#bcd3c2;--red:#c2412d;--gold:#a87b1f}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.6 "Work Sans",Georgia,serif;background:var(--paper) repeating-linear-gradient(0deg,transparent 0 31px,#e2ecdf 31px 32px)}
+main{max-width:780px;margin:0 auto;padding:44px 20px 64px;border-left:3px double var(--red);background:linear-gradient(90deg,rgba(243,247,239,.92),rgba(243,247,239,.75))}
+h1{font:400 clamp(34px,6.5vw,54px)/1.02 "Instrument Serif",serif;margin:0 0 14px}
+h1 em{color:var(--red)}
+h2{font:400 30px/1.15 "Instrument Serif",serif;margin:40px 0 8px}
+.lead{max-width:62ch;font-size:18px}
+.card{background:#fff;border:1.5px solid var(--ink);padding:22px 22px 14px;margin:26px 0;box-shadow:0 1px 0 var(--rule),8px 8px 0 -1px var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 18px}
+.items{display:grid;grid-template-columns:1fr 90px 120px;gap:8px 12px;margin-bottom:16px}
+label{font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:4px}
+input,select{width:100%;font:inherit;padding:9px 10px;border:1.5px solid var(--ink);background:#fbfdf9}
+.out{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 26px}
+.out h3{font:400 22px "Instrument Serif",serif;margin:6px 0 2px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--rule);padding:7px 0}
+.row b{font:500 16px "JetBrains Mono",monospace;text-align:right}
+.big b{color:var(--red);font-size:19px}
+.diff{margin-top:14px;padding:10px 14px;border:1.5px dashed var(--gold);font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:400 19px "Instrument Serif",serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--red)}
+.app{border-left:5px solid var(--gold);padding:8px 0 8px 16px;margin-top:34px}
+</style>
+</head>
+<body><main>
+<p class="note"><a href="../../de/">Fälligkeitsrechner und Verzugszinsen</a> · Rabatt und MwSt. · <a href="../">English</a></p>
+<h1>Rabatt auf der Rechnung: <em>vor</em> oder <em>nach</em> der MwSt.?</h1>
+<p class="lead">Geben Sie Ihre Positionen, den Rabatt und Ihren Mehrwertsteuersatz ein. Sie sehen den Rechnungsbetrag mit dem Rabatt vor der Steuer (der übliche Weg und die Definition der Bemessungsgrundlage in der EU), daneben den Betrag bei Abzug nach der Steuer, und die genaue Differenz. Nichts verlässt Ihren Browser.</p>
+
+<div class="card">
+<div class="items" id="items">
+<label>Beschreibung</label><label>Menge</label><label>Einzelpreis</label>
+</div>
+<div class="grid">
+<div><label for="dv">Rabatt</label><input type="number" id="dv" value="100" min="0" step="0.01"></div>
+<div><label for="dt">Rabattart</label><select id="dt"><option value="pct">% der Zwischensumme</option><option value="fix" selected>Fester Betrag</option></select></div>
+<div><label for="tx">MwSt.-Satz, %</label><input type="number" id="tx" value="19" min="0" step="0.01"></div>
+</div>
+<div class="out" id="out"></div>
+<div class="diff" id="diff"></div>
+<p class="note">Ein Rabatt ist nie größer als die Zwischensumme: 500 Rabatt auf eine Rechnung über 300 zählen als 300. Beträge auf 2 Nachkommastellen gerundet.</p>
+</div>
+
+<h2>Warum die Reihenfolge nur bei festen Rabatten zählt</h2>
+<p>Bei einem Rabatt in <b>Prozent</b> ist der Endbetrag in beiden Fällen gleich: 1.000 minus 10 % plus 19 % MwSt. ergibt 1.071, 1.000 plus 19 % MwSt. minus 10 % ebenfalls. Anders ist die Steuerzeile: 171 vorher, 190 nachher. Ihre Umsatzsteuer-Voranmeldung folgt der Steuerzeile, die beiden Rechnungen sind also nicht gleichwertig.</p>
+<p>Bei einem <b>festen</b> Rabatt unterscheiden sich die Beträge um Rabatt mal Steuersatz. 100 Rabatt bei 19 % MwSt.: 1.071 bei Abzug vor der Steuer, 1.090 danach. Der Kunde zahlt im zweiten Fall 19 mehr, und diese 19 sind Steuer auf Geld, das Sie nie bekommen haben.</p>
+
+<h2>Welche Variante gehört auf die Rechnung?</h2>
+<table>
+<tr><th>Wo</th><th>Was die Regel sagt</th></tr>
+<tr><td>Europäische Union (MwSt.)</td><td>Preisnachlässe und Rabatte, die dem Kunden zum Zeitpunkt der Leistung gewährt werden, gehören nicht zur Bemessungsgrundlage (MwSt.-Systemrichtlinie 2006/112/EG, Artikel 79). Die Steuer wird also auf den Preis nach Rabatt berechnet.</td></tr>
+<tr><td>Deutschland</td><td>Bemessungsgrundlage ist das Entgelt (§ 10 UStG), also der tatsächlich vereinbarte Preis nach Rabatt. Eine im Voraus vereinbarte Minderung des Entgelts gehört nach § 14 Abs. 4 UStG auf die Rechnung; Skonto mindert die Bemessungsgrundlage erst, wenn er gezogen wird.</td></tr>
+</table>
+<p class="note">Dieser Rechner ist keine Steuerberatung. Für Skonto (2 % in 10 Tagen) siehe den <a href="../../de/">Fälligkeitsrechner</a>.</p>
+
+<div class="app">
+<p><b>Rechnungen auf dem Handy schreiben?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.invoicemaker&amp;hl=de&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Ddiscount-tax-de">Invoice Maker für Android</a> rechnet genau so auf jeder Rechnung: Positionen, Rabatt in % oder als Betrag vor der Steuer, Ihr Steuersatz, dann ein PDF zum Versenden. Dazu Angebote, Quittungen und Bestellungen.</p>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const rows=[["Webdesign", 1, 800], ["Hosting, 12 Monate", 12, 25], ["", 0, 0]];
+const box=$('items');
+rows.forEach((r,i)=>{box.insertAdjacentHTML('beforeend',`<input id="n${i}" value="${r[0]}" placeholder="Position"><input type="number" id="q${i}" value="${r[1]||''}" min="0" step="any" aria-label="Menge"><input type="number" id="p${i}" value="${r[2]||''}" min="0" step="0.01" aria-label="Einzelpreis">`)});
+const money=v=>v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const row=(k,v,c='')=>`<div class="row ${c}"><span>${k}</span><b>${money(v)}</b></div>`;
+function run(){
+ let sub=0;rows.forEach((_,i)=>{sub+=(parseFloat($('q'+i).value)||0)*(parseFloat($('p'+i).value)||0)});
+ const dv=parseFloat($('dv').value)||0,pct=$('dt').value==='pct',t=(parseFloat($('tx').value)||0)/100;
+ // same rule as the app: discount in money, never more than the subtotal; tax on the amount after discount
+ let d=dv<=0?0:(pct?sub*dv/100:dv); if(d>sub)d=sub;
+ const taxable=sub-d,tax=taxable*t,total=taxable+tax;
+ // discount after tax: tax on the full subtotal, discount taken from the gross amount
+ const gross=sub*(1+t);let d2=dv<=0?0:(pct?gross*dv/100:dv);if(d2>gross)d2=gross;
+ const total2=gross-d2,tax2=sub*t;
+ let h='<div><h3>'+"Rabatt vor der MwSt."+'</h3>'+row("Zwischensumme",sub)+row("Rabatt",-d)+row("Bemessungsgrundlage",taxable)+row("MwSt."+' '+(t*100).toFixed(2).replace(/\.?0+$/,'')+' %',tax)+row("Rechnungsbetrag",total,'big')+'</div>';
+ h+='<div><h3>'+"Rabatt nach der MwSt."+'</h3>'+row("Zwischensumme",sub)+row("MwSt. auf die volle Zwischensumme",tax2)+row("Brutto vor Rabatt",gross)+row("Rabatt",-d2)+row("Rechnungsbetrag",total2,'big')+'</div>';
+ $('out').innerHTML=h;
+ const dt=total2-total,dtax=tax2-tax;
+ $('diff').innerHTML=Math.abs(dt)<0.005
+  ?`Gleicher Endbetrag in beiden Fällen (${money(total)}), aber die Steuerzeile beträgt ${money(tax)} vorher und ${money(tax2)} nachher: <b>${money(dtax)}</b> Unterschied bei der ausgewiesenen Steuer.`
+  :`Rabatt nach der Steuer abzuziehen lässt den Kunden <b>${money(dt)}</b> mehr zahlen, und Sie führen <b>${money(dtax)}</b> mehr Steuer ab.`;
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',run));run();
+</script>
+</body></html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remise sur facture : avant ou après TVA ? Calculateur gratuit</title>
+<meta name="description" content="Calculez une facture avec remise en pourcentage ou en montant, appliquée avant TVA (règle européenne) ou après, et voyez l’écart exact de total et de TVA.">
+<link rel="canonical" href="https://ricco020.github.io/invoice-due-date-calculator/discount-tax/fr/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/invoice-due-date-calculator/discount-tax/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/invoice-due-date-calculator/discount-tax/fr/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/invoice-due-date-calculator/discount-tax/de/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/invoice-due-date-calculator/discount-tax/es/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/invoice-due-date-calculator/discount-tax/it/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/invoice-due-date-calculator/discount-tax/pt/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/invoice-due-date-calculator/discount-tax/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16302b;--paper:#f3f7ef;--rule:#bcd3c2;--red:#c2412d;--gold:#a87b1f}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.6 "Work Sans",Georgia,serif;background:var(--paper) repeating-linear-gradient(0deg,transparent 0 31px,#e2ecdf 31px 32px)}
+main{max-width:780px;margin:0 auto;padding:44px 20px 64px;border-left:3px double var(--red);background:linear-gradient(90deg,rgba(243,247,239,.92),rgba(243,247,239,.75))}
+h1{font:400 clamp(34px,6.5vw,54px)/1.02 "Instrument Serif",serif;margin:0 0 14px}
+h1 em{color:var(--red)}
+h2{font:400 30px/1.15 "Instrument Serif",serif;margin:40px 0 8px}
+.lead{max-width:62ch;font-size:18px}
+.card{background:#fff;border:1.5px solid var(--ink);padding:22px 22px 14px;margin:26px 0;box-shadow:0 1px 0 var(--rule),8px 8px 0 -1px var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 18px}
+.items{display:grid;grid-template-columns:1fr 90px 120px;gap:8px 12px;margin-bottom:16px}
+label{font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:4px}
+input,select{width:100%;font:inherit;padding:9px 10px;border:1.5px solid var(--ink);background:#fbfdf9}
+.out{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 26px}
+.out h3{font:400 22px "Instrument Serif",serif;margin:6px 0 2px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--rule);padding:7px 0}
+.row b{font:500 16px "JetBrains Mono",monospace;text-align:right}
+.big b{color:var(--red);font-size:19px}
+.diff{margin-top:14px;padding:10px 14px;border:1.5px dashed var(--gold);font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:400 19px "Instrument Serif",serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--red)}
+.app{border-left:5px solid var(--gold);padding:8px 0 8px 16px;margin-top:34px}
+</style>
+</head>
+<body><main>
+<p class="note"><a href="../../fr/">Date d’échéance et pénalités de retard</a> · Remise et TVA · <a href="../">English</a></p>
+<h1>Remise sur facture : <em>avant</em> ou <em>après</em> TVA ?</h1>
+<p class="lead">Saisissez vos lignes, la remise accordée et votre taux de TVA. Vous obtenez le total avec la remise déduite avant TVA (la méthode habituelle, et la définition de la base imposable dans l’UE), à côté du total si la remise était déduite après TVA, et l’écart exact. Rien ne sort de votre navigateur.</p>
+
+<div class="card">
+<div class="items" id="items">
+<label>Désignation</label><label>Qté</label><label>Prix unitaire</label>
+</div>
+<div class="grid">
+<div><label for="dv">Remise</label><input type="number" id="dv" value="100" min="0" step="0.01"></div>
+<div><label for="dt">Type de remise</label><select id="dt"><option value="pct">% du sous-total</option><option value="fix" selected>Montant fixe</option></select></div>
+<div><label for="tx">Taux de TVA, %</label><input type="number" id="tx" value="20" min="0" step="0.01"></div>
+</div>
+<div class="out" id="out"></div>
+<div class="diff" id="diff"></div>
+<p class="note">Une remise ne dépasse jamais le sous-total : une remise fixe de 500 sur une facture de 300 compte pour 300. Montants arrondis à 2 décimales.</p>
+</div>
+
+<h2>Pourquoi l’ordre ne compte que pour les remises fixes</h2>
+<p>Avec une remise en <b>pourcentage</b>, le total est le même dans les deux cas : 1 000 moins 10 % plus 20 % de TVA donne 1 080, et 1 000 plus 20 % de TVA moins 10 % aussi. Ce qui change, c’est la ligne de TVA : 180 avant, 200 après. Votre déclaration suit la ligne de TVA : les deux factures ne sont pas équivalentes.</p>
+<p>Avec une remise <b>fixe</b>, les totaux diffèrent du montant de la remise multiplié par le taux. Une remise de 100 à 20 % de TVA : 1 080 si elle est déduite avant TVA, 1 100 après. Le client paie 20 de plus dans le second cas, et ces 20 sont de la TVA collectée sur de l’argent jamais reçu.</p>
+
+<h2>Laquelle utiliser sur une facture ?</h2>
+<table>
+<tr><th>Où</th><th>Ce que dit la règle</th></tr>
+<tr><td>Union européenne (TVA)</td><td>Les rabais, remises et ristournes accordés au client au moment de l’opération sont exclus de la base d’imposition (directive TVA 2006/112/CE, article 79). La TVA se calcule donc sur le prix après remise.</td></tr>
+<tr><td>France</td><td>Même principe (article 267 du CGI) : la remise figure sur la facture, hors taxes, et la TVA porte sur le montant net. L’escompte pour paiement anticipé suit ses propres règles.</td></tr>
+</table>
+<p class="note">Cette page est un calculateur, pas un conseil fiscal. Pour l’escompte (2 % à 10 jours), voyez le <a href="../../fr/">calcul de l’échéance</a>.</p>
+
+<div class="app">
+<p><b>Vous faites vos factures sur téléphone ?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.invoicemaker&amp;hl=fr&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Ddiscount-tax-fr">Invoice Maker pour Android</a> fait exactement ce calcul sur chaque facture : lignes, remise en % ou en montant déduite avant TVA, votre taux, puis un PDF à envoyer. L’app fait aussi devis, reçus et bons de commande.</p>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const rows=[["Création du site web", 1, 800], ["Hébergement, 12 mois", 12, 25], ["", 0, 0]];
+const box=$('items');
+rows.forEach((r,i)=>{box.insertAdjacentHTML('beforeend',`<input id="n${i}" value="${r[0]}" placeholder="Article"><input type="number" id="q${i}" value="${r[1]||''}" min="0" step="any" aria-label="Qté"><input type="number" id="p${i}" value="${r[2]||''}" min="0" step="0.01" aria-label="Prix unitaire">`)});
+const money=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const row=(k,v,c='')=>`<div class="row ${c}"><span>${k}</span><b>${money(v)}</b></div>`;
+function run(){
+ let sub=0;rows.forEach((_,i)=>{sub+=(parseFloat($('q'+i).value)||0)*(parseFloat($('p'+i).value)||0)});
+ const dv=parseFloat($('dv').value)||0,pct=$('dt').value==='pct',t=(parseFloat($('tx').value)||0)/100;
+ // same rule as the app: discount in money, never more than the subtotal; tax on the amount after discount
+ let d=dv<=0?0:(pct?sub*dv/100:dv); if(d>sub)d=sub;
+ const taxable=sub-d,tax=taxable*t,total=taxable+tax;
+ // discount after tax: tax on the full subtotal, discount taken from the gross amount
+ const gross=sub*(1+t);let d2=dv<=0?0:(pct?gross*dv/100:dv);if(d2>gross)d2=gross;
+ const total2=gross-d2,tax2=sub*t;
+ let h='<div><h3>'+"Remise avant TVA"+'</h3>'+row("Sous-total",sub)+row("Remise",-d)+row("Base imposable",taxable)+row("TVA"+' '+(t*100).toFixed(2).replace(/\.?0+$/,'')+' %',tax)+row("Total de la facture",total,'big')+'</div>';
+ h+='<div><h3>'+"Remise après TVA"+'</h3>'+row("Sous-total",sub)+row("TVA sur le sous-total complet",tax2)+row("Total TTC avant remise",gross)+row("Remise",-d2)+row("Total de la facture",total2,'big')+'</div>';
+ $('out').innerHTML=h;
+ const dt=total2-total,dtax=tax2-tax;
+ $('diff').innerHTML=Math.abs(dt)<0.005
+  ?`Même total dans les deux cas (${money(total)}), mais la ligne de TVA vaut ${money(tax)} avant et ${money(tax2)} après : un écart de <b>${money(dtax)}</b> de TVA déclarée.`
+  :`Déduire la remise après TVA fait payer <b>${money(dt)}</b> de plus au client, et vous déclarez <b>${money(dtax)}</b> de TVA en plus.`;
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',run));run();
+</script>
+</body></html>
