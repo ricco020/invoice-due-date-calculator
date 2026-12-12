@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quando cobrar uma fatura em atraso: calendário de lembretes de pagamento em 1, 7 e 14 dias</title>
+<meta name="description" content="Planejador grátis de lembretes de pagamento: dias de atraso de cada fatura, lembrete a enviar hoje, datas dos próximos e um e-mail de cobrança para copiar.">
+<link rel="canonical" href="https://ricco020.github.io/invoice-due-date-calculator/payment-reminders/pt/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/invoice-due-date-calculator/payment-reminders/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/invoice-due-date-calculator/payment-reminders/fr/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/invoice-due-date-calculator/payment-reminders/de/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/invoice-due-date-calculator/payment-reminders/es/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/invoice-due-date-calculator/payment-reminders/it/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/invoice-due-date-calculator/payment-reminders/pt/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/invoice-due-date-calculator/payment-reminders/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16302b;--paper:#f3f7ef;--rule:#bcd3c2;--red:#c2412d;--gold:#a87b1f}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.6 "Work Sans",Georgia,serif;background:var(--paper) repeating-linear-gradient(0deg,transparent 0 31px,#e2ecdf 31px 32px)}
+main{max-width:780px;margin:0 auto;padding:44px 20px 64px;border-left:3px double var(--red);background:linear-gradient(90deg,rgba(243,247,239,.92),rgba(243,247,239,.75))}
+h1{font:400 clamp(34px,6.5vw,54px)/1.02 "Instrument Serif",serif;margin:0 0 14px}
+h1 em{color:var(--red)}
+h2{font:400 30px/1.15 "Instrument Serif",serif;margin:40px 0 8px}
+.lead{max-width:62ch;font-size:18px}
+.card{background:#fff;border:1.5px solid var(--ink);padding:22px 22px 14px;margin:26px 0;box-shadow:0 1px 0 var(--rule),8px 8px 0 -1px var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 18px}
+.items{display:grid;grid-template-columns:1fr 90px 120px;gap:8px 12px;margin-bottom:16px}
+label{font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:4px}
+input,select{width:100%;font:inherit;padding:9px 10px;border:1.5px solid var(--ink);background:#fbfdf9}
+.out{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 26px}
+.out h3{font:400 22px "Instrument Serif",serif;margin:6px 0 2px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--rule);padding:7px 0}
+.row b{font:500 16px "JetBrains Mono",monospace;text-align:right}
+.big b{color:var(--red);font-size:19px}
+.diff{margin-top:14px;padding:10px 14px;border:1.5px dashed var(--gold);font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:400 19px "Instrument Serif",serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--red)}
+.app{border-left:5px solid var(--gold);padding:8px 0 8px 16px;margin-top:34px}
+.inv{display:grid;grid-template-columns:1.3fr 110px 150px 70px;gap:8px 12px;margin-bottom:16px}
+.mail{white-space:pre-wrap;font:15px/1.5 "JetBrains Mono",monospace;background:#fbfdf9;border:1.5px dashed var(--rule);padding:12px}
+</style>
+</head>
+<body><main>
+<p class="note"><a href="../../pt/">Vencimento e juros de mora</a> · Calendário de lembretes · <a href="../">English</a></p>
+<h1>Quando enviar um <em>lembrete de pagamento</em> de uma fatura vencida</h1>
+<p class="lead">Liste as faturas em aberto com o vencimento e o número de lembretes já enviados. O planejador mostra quantos dias cada uma está atrasada, se hoje é dia de lembrete e quando caem os próximos, num calendário simples: 1, 7 e 14 dias após o vencimento. Nada sai do seu navegador.</p>
+
+<div class="card">
+<div class="grid"><div><label for="today">Hoje</label><input type="date" id="today"></div><div><label for="cur">Moeda</label><input id="cur" value="BRL" maxlength="5"></div></div>
+<p></p>
+<div class="inv" id="inv"><label>Cliente</label><label>Valor</label><label>Vencimento</label><label>Enviados</label></div>
+<div class="out" id="out"></div>
+<table id="tab"></table>
+<p class="note">Uma fatura que vence hoje ainda não está atrasada: passa a estar no dia seguinte. Contam-se dias corridos inteiros. «Enviados» é o número de lembretes enviados desde o vencimento.</p>
+</div>
+
+<h2>Por que 1, 7 e 14 dias?</h2>
+<p><b>Dia 1</b> pega as faturas simplesmente esquecidas ou paradas numa aprovação: uma mensagem curta e cordial com a fatura anexada de novo costuma bastar. <b>Dia 7</b> pede uma data: o cliente teve uma semana inteira, e uma pergunta («quando posso contar com o pagamento?») recebe resposta mais vezes do que uma exigência. <b>Dia 14</b> é o último lembrete antes de mudar o tom: lembre a multa e os juros previstos na fatura (veja a <a href="../pt/">calculadora de juros de mora</a>).</p><p>Cobrar em dias fixos, e não quando se lembra, é o que mantém baixo o valor em atraso: cada fatura recebe o mesmo tratamento e nenhuma fica esquecida por um mês.</p>
+
+<h2>Um e-mail de cobrança para copiar</h2>
+<p class="note">Preenchido com a primeira fatura vencida do planejador acima.</p>
+<p><b id="subj"></b></p>
+<div class="mail" id="mail"></div>
+
+<div class="app">
+<p><b>Emite faturas pelo celular?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.invoicemaker&amp;hl=pt&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dpayment-reminders-pt">Invoice Maker para Android</a> segue exatamente este calendário: mostra os dias de atraso de cada fatura em aberto, avisa quando chega o lembrete de 1, 7 ou 14 dias e envia o e-mail acima com a fatura em PDF, registrando cada lembrete. O primeiro lembrete é grátis, os seguintes fazem parte do Pro.</p>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const STEPS=[1,7,14];
+const MSG="Olá {client},\n\nA fatura {number} no valor de {amount} venceu em {date} e ainda não recebi o pagamento. Envio a fatura novamente em anexo.\n\nPode me dizer quando ele será feito? Se já foi pago, por favor desconsidere esta mensagem.\n\nObrigado,\n{business}",SUBJ="Lembrete de pagamento: fatura {number}";
+const iso=d=>d.toISOString().slice(0,10);
+const now=new Date();const t0=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+$('today').value=iso(t0);
+const add=(d,n)=>new Date(d.getTime()+n*86400000);
+const rows=[['Acme Ltd',1200,-9,1],['Studio North',450,3,0],['Bright Dental',780,-15,2],['',0,null,0]];
+const box=$('inv');
+rows.forEach((r,i)=>{box.insertAdjacentHTML('beforeend',`<input id="c${i}" value="${r[0]}" placeholder="Cliente" aria-label="Cliente"><input type="number" id="a${i}" value="${r[1]||''}" min="0" step="0.01" aria-label="Valor"><input type="date" id="d${i}" value="${r[2]===null?'':iso(add(t0,r[2]))}" aria-label="Vencimento"><input type="number" id="s${i}" value="${r[3]}" min="0" max="3" step="1" aria-label="Enviados">`)});
+const pd=v=>{if(!v)return null;const[y,m,d]=v.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
+const fmt=d=>d.toLocaleDateString('pt-BR',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
+const money=(v,c)=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+c;
+// same rules as the app (relances.dart): overdue from the day after the due date,
+// the reminder due is the highest step reached that has not been sent yet
+function late(due,today){const j=Math.round((today-due)/86400000);return j>0?j:0}
+function stepDue(j,sent){if(j<=0)return null;const reached=STEPS.filter(p=>p<=j).length;if(sent>=reached)return null;return STEPS[reached-1]}
+function run(){
+ const today=pd($('today').value)||t0,cur=($('cur').value||'').trim()||'USD';
+ let out=0,over=0,nOver=0,nDue=0,first=null;
+ let h="<tr><th>Cliente</th><th>Dias de atraso</th><th>Lembrete hoje</th><th>Próximos lembretes</th></tr>";
+ rows.forEach((_,i)=>{
+  const a=parseFloat($('a'+i).value)||0,due=pd($('d'+i).value),c=$('c'+i).value.trim()||"Cliente",s=parseInt($('s'+i).value)||0;
+  if(!due||a<=0)return;
+  out+=a;const j=late(due,today);if(j>0){over+=a;nOver++;if(!first)first={c,a,due}}
+  const st=stepDue(j,s);if(st)nDue++;
+  const next=STEPS.filter(p=>p>j).map(p=>fmt(add(due,p)));
+  h+=`<tr><td>${c.replace(/[<>&]/g,'')}</td><td>${j?j+(j===1?' dia':' dias'):'sem atraso'}</td><td>${st?'<b>Sim, o lembrete do dia '+st+'</b>':'Não'}</td><td>${next.length?next.join(', '):"calendário concluído, é hora de um passo mais firme"}</td></tr>`;
+ });
+ $('tab').innerHTML=h;
+ $('out').innerHTML='<div class="row"><span>Total em aberto</span><b>'+money(out,cur)+'</b></div><div class="row big"><span>Em atraso ('+nOver+(nOver===1?' fatura':' faturas')+')</span><b>'+money(over,cur)+'</b></div><div class="row"><span>Lembretes para hoje</span><b>'+nDue+'</b></div>';
+ const f=first||{c:"Cliente",a:0,due:today};
+ $('subj').textContent=SUBJ.replace('{number}','1024');
+ $('mail').textContent=MSG.replace('{client}',f.c).replace('{number}','1024').replace('{amount}',money(f.a,cur)).replace('{date}',fmt(f.due)).replace('{business}',"Seu nome");
+}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',run));run();
+</script>
+</body></html>
