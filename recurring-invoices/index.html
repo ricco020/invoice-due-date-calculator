@@ -61,7 +61,7 @@ a{color:var(--red)}
 <div class="diff" id="sum"></div>
 </div>
 <h2>The end-of-month rule</h2>
-<p>A monthly invoice keeps its day of the month. When the next month is shorter, it moves to that month's last day: an invoice dated 31 January is followed by one on 28 February (29 in a leap year). Each invoice is dated from the previous one, so after a short month the series stays on that day: 31 January, 28 February, 28 March, 28 April. To keep the same day all year, start the series between the 1st and the 28th. Weekly invoices simply add 7 days.</p>
+<p>A monthly invoice keeps the day of the first invoice as its anchor. If a month is shorter, it uses that month’s last day, then returns to the original day when possible: 31 January, 28 February (29 in a leap year), 31 March, 30 April. A series starting on 29 February resumes on the 29th in March. Weekly invoices add 7 days.</p>
 <p>The due date keeps the same delay as the first invoice: with 30-day terms, each invoice is due 30 days after its own date, whatever the length of the month. Payment terms of 0 mean due on receipt.</p>
 <p class="note">Invoice already late? <a href="../payment-reminders/">Plan your payment reminders</a> at 1, 7 and 14 days overdue. Early payment discount and tax: <a href="../discount-tax/">discount and tax calculator</a>.</p>
 <p class="note" id="langs"><a href="fr/" hreflang="fr">Français</a> · <a href="de/" hreflang="de">Deutsch</a> · <a href="es/" hreflang="es">Español</a> · <a href="it/" hreflang="it">Italiano</a> · <a href="pt/" hreflang="pt">Português</a></p>
@@ -75,8 +75,8 @@ const pad=x=>String(x).padStart(2,"0");
 const iso=d=>d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate());
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const show=d=>d.getUTCDate()+" "+MO[d.getUTCMonth()]+" "+d.getUTCFullYear();
-function next(d,f){if(f==="w")return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+7));const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+2,0)).getUTCDate();return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,Math.min(d.getUTCDate(),last)))}
-function series(start,f,terms,n){const out=[];let d=start;for(let k=0;k<n;k++){out.push([d,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+terms))]);d=next(d,f)}return out}
+function next(d,f,anchor){if(f==="w")return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+7));const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+2,0)).getUTCDate();return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,Math.min(anchor,last)))}
+function series(start,f,terms,n){const out=[];let d=start;for(let k=0;k<n;k++){out.push([d,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+terms))]);d=next(d,f,start.getUTCDate())}return out}
 function run(){const p=($("d").value||"2027-01-31").split("-").map(Number);if(p.length<3||!p[0])return;const start=new Date(Date.UTC(p[0],p[1]-1,p[2]));const f=$("f").value,t=Math.max(0,Math.min(365,parseInt($("t").value,10)||0)),n=Math.max(1,Math.min(60,parseInt($("n").value,10)||12)),a=Math.max(0,parseFloat($("a").value)||0);
 const S=series(start,f,t,n);$("out").innerHTML=S.map(([i,d],k)=>"<tr><td>"+(k+1)+"</td><td>"+show(i)+"</td><td>"+(t===0?"On receipt":show(d))+"</td></tr>").join("");
 const moved=S.filter(([i])=>i.getUTCDate()!==start.getUTCDate()).length;

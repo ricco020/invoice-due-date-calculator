@@ -61,7 +61,7 @@ a{color:var(--red)}
 <div class="diff" id="sum"></div>
 </div>
 <h2>La règle de fin de mois</h2>
-<p>Une facture mensuelle garde son jour du mois. Quand le mois suivant est plus court, elle passe au dernier jour de ce mois : une facture du 31 janvier est suivie d’une facture le 28 février (29 les années bissextiles). Chaque facture est datée à partir de la précédente : après un mois court, la série reste sur ce jour (31 janvier, 28 février, 28 mars, 28 avril). Pour garder le même jour toute l’année, démarrez la série entre le 1er et le 28. Les factures hebdomadaires ajoutent simplement 7 jours.</p>
+<p>Une facture mensuelle conserve comme repère le jour de la première facture. Si un mois est plus court, elle tombe son dernier jour, puis revient au jour initial dès que possible : 31 janvier, 28 février (29 les années bissextiles), 31 mars, 30 avril. Une série commencée le 29 février reprend le 29 en mars. Les factures hebdomadaires ajoutent 7 jours.</p>
 <p>L’échéance garde le même délai que la première facture : à 30 jours, chaque facture est due 30 jours après sa propre date, quelle que soit la longueur du mois. Un délai de 0 signifie paiement à réception.</p>
 <p class="note">Facture déjà en retard ? <a href="../../payment-reminders/fr/">Planifiez vos relances</a> à 1, 7 et 14 jours. Remise et TVA : <a href="../../discount-tax/fr/">remise avant ou après TVA</a>.</p>
 <div class="app">
@@ -74,8 +74,8 @@ const pad=x=>String(x).padStart(2,"0");
 const iso=d=>d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate());
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const show=d=>d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
-function next(d,f){if(f==="w")return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+7));const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+2,0)).getUTCDate();return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,Math.min(d.getUTCDate(),last)))}
-function series(start,f,terms,n){const out=[];let d=start;for(let k=0;k<n;k++){out.push([d,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+terms))]);d=next(d,f)}return out}
+function next(d,f,anchor){if(f==="w")return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+7));const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+2,0)).getUTCDate();return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,Math.min(anchor,last)))}
+function series(start,f,terms,n){const out=[];let d=start;for(let k=0;k<n;k++){out.push([d,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+terms))]);d=next(d,f,start.getUTCDate())}return out}
 const SD={"sum": "{n} factures du {a} au {b}, {t} facturés au total, dernier paiement attendu {c}.", "r": "à réception", "d": "le {d}", "m": " {m} d’entre elles tombent un autre jour que la première (règle de fin de mois).", "loc": "fr-FR"};
 function SUMT(n,S,t,a,moved,f){const tot=(a*n).toLocaleString(SD.loc,{minimumFractionDigits:2,maximumFractionDigits:2});const c=t===0?SD.r:SD.d.replace("{d}",show(S[n-1][1]));let x=SD.sum.replace("{n}",n).replace("{a}",show(S[0][0])).replace("{b}",show(S[n-1][0])).replace("{t}",tot).replace("{c}",c);if(f==="m"&&moved)x+=SD.m.replace("{m}",moved);return x}
 function run(){const p=($("d").value||"2027-01-31").split("-").map(Number);if(p.length<3||!p[0])return;const start=new Date(Date.UTC(p[0],p[1]-1,p[2]));const f=$("f").value,t=Math.max(0,Math.min(365,parseInt($("t").value,10)||0)),n=Math.max(1,Math.min(60,parseInt($("n").value,10)||12)),a=Math.max(0,parseFloat($("a").value)||0);

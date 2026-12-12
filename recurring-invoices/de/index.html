@@ -61,7 +61,7 @@ a{color:var(--red)}
 <div class="diff" id="sum"></div>
 </div>
 <h2>Die Monatsende-Regel</h2>
-<p>Eine monatliche Rechnung behält ihren Tag im Monat. Ist der nächste Monat kürzer, rückt sie auf dessen letzten Tag: Auf eine Rechnung vom 31. Januar folgt eine am 28. Februar (29. im Schaltjahr). Jede Rechnung wird von der vorherigen aus datiert, deshalb bleibt die Serie nach einem kurzen Monat auf diesem Tag: 31. Januar, 28. Februar, 28. März, 28. April. Wer das ganze Jahr denselben Tag will, beginnt zwischen dem 1. und dem 28. Wöchentliche Rechnungen addieren einfach 7 Tage.</p>
+<p>Bei monatlichen Rechnungen bleibt der Tag der ersten Rechnung der Bezugspunkt. Ist ein Monat kürzer, gilt sein letzter Tag; danach kehrt die Serie zum ursprünglichen Tag zurück, sobald das möglich ist: 31. Januar, 28. Februar (29. im Schaltjahr), 31. März, 30. April. Eine Serie ab dem 29. Februar setzt sich im März am 29. fort. Wöchentliche Rechnungen folgen nach 7 Tagen.</p>
 <p>Die Fälligkeit behält den Abstand der ersten Rechnung: Bei 30 Tagen Zahlungsziel ist jede Rechnung 30 Tage nach ihrem eigenen Datum fällig, egal wie lang der Monat ist. 0 Tage bedeutet sofort fällig.</p>
 <p class="note">Rechnung schon überfällig? <a href="../../payment-reminders/de/">Zahlungserinnerungen planen</a> nach 1, 7 und 14 Tagen. Rabatt und Steuer: <a href="../../discount-tax/de/">Rabatt vor oder nach der MwSt.</a></p>
 <div class="app">
@@ -74,8 +74,8 @@ const pad=x=>String(x).padStart(2,"0");
 const iso=d=>d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate());
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const show=d=>d.toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
-function next(d,f){if(f==="w")return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+7));const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+2,0)).getUTCDate();return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,Math.min(d.getUTCDate(),last)))}
-function series(start,f,terms,n){const out=[];let d=start;for(let k=0;k<n;k++){out.push([d,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+terms))]);d=next(d,f)}return out}
+function next(d,f,anchor){if(f==="w")return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+7));const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+2,0)).getUTCDate();return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,Math.min(anchor,last)))}
+function series(start,f,terms,n){const out=[];let d=start;for(let k=0;k<n;k++){out.push([d,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+terms))]);d=next(d,f,start.getUTCDate())}return out}
 const SD={"sum": "{n} Rechnungen vom {a} bis {b}, insgesamt {t} berechnet, letzte Zahlung fällig {c}.", "r": "sofort", "d": "am {d}", "m": " {m} davon fallen auf einen anderen Tag als die erste (Monatsende-Regel).", "loc": "de-DE"};
 function SUMT(n,S,t,a,moved,f){const tot=(a*n).toLocaleString(SD.loc,{minimumFractionDigits:2,maximumFractionDigits:2});const c=t===0?SD.r:SD.d.replace("{d}",show(S[n-1][1]));let x=SD.sum.replace("{n}",n).replace("{a}",show(S[0][0])).replace("{b}",show(S[n-1][0])).replace("{t}",tot).replace("{c}",c);if(f==="m"&&moved)x+=SD.m.replace("{m}",moved);return x}
 function run(){const p=($("d").value||"2027-01-31").split("-").map(Number);if(p.length<3||!p[0])return;const start=new Date(Date.UTC(p[0],p[1]-1,p[2]));const f=$("f").value,t=Math.max(0,Math.min(365,parseInt($("t").value,10)||0)),n=Math.max(1,Math.min(60,parseInt($("n").value,10)||12)),a=Math.max(0,parseFloat($("a").value)||0);
