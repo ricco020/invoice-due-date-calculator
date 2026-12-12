@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bon de commande gratuit en ligne : créer, calculer et imprimer en PDF</title>
+<meta name="description" content="Créez un bon de commande fournisseur gratuit : numéro, date de livraison, lignes, remise et TVA calculées, puis impression ou PDF depuis le navigateur.">
+<link rel="canonical" href="https://ricco020.github.io/invoice-due-date-calculator/purchase-order/fr/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/invoice-due-date-calculator/purchase-order/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/invoice-due-date-calculator/purchase-order/fr/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/invoice-due-date-calculator/purchase-order/de/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/invoice-due-date-calculator/purchase-order/es/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/invoice-due-date-calculator/purchase-order/it/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/invoice-due-date-calculator/purchase-order/pt/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/invoice-due-date-calculator/purchase-order/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16302b;--paper:#f3f7ef;--rule:#bcd3c2;--red:#c2412d;--gold:#a87b1f}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.6 "Work Sans",Georgia,serif;background:var(--paper) repeating-linear-gradient(0deg,transparent 0 31px,#e2ecdf 31px 32px)}
+main{max-width:780px;margin:0 auto;padding:44px 20px 64px;border-left:3px double var(--red);background:linear-gradient(90deg,rgba(243,247,239,.92),rgba(243,247,239,.75))}
+h1{font:400 clamp(34px,6.5vw,54px)/1.02 "Instrument Serif",serif;margin:0 0 14px}
+h1 em{color:var(--red)}
+h2{font:400 30px/1.15 "Instrument Serif",serif;margin:40px 0 8px}
+.lead{max-width:62ch;font-size:18px}
+.card{background:#fff;border:1.5px solid var(--ink);padding:22px 22px 14px;margin:26px 0;box-shadow:0 1px 0 var(--rule),8px 8px 0 -1px var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 18px}
+.items{display:grid;grid-template-columns:1fr 90px 120px;gap:8px 12px;margin-bottom:16px}
+label{font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:4px}
+input,select{width:100%;font:inherit;padding:9px 10px;border:1.5px solid var(--ink);background:#fbfdf9}
+.out{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 26px}
+.out h3{font:400 22px "Instrument Serif",serif;margin:6px 0 2px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--rule);padding:7px 0}
+.row b{font:500 16px "JetBrains Mono",monospace;text-align:right}
+.big b{color:var(--red);font-size:19px}
+.diff{margin-top:14px;padding:10px 14px;border:1.5px dashed var(--gold);font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:400 19px "Instrument Serif",serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--red)}
+.app{border-left:5px solid var(--gold);padding:8px 0 8px 16px;margin-top:34px}
+.inv{display:grid;grid-template-columns:1.3fr 110px 150px 70px;gap:8px 12px;margin-bottom:16px}
+.mail{white-space:pre-wrap;font:15px/1.5 "JetBrains Mono",monospace;background:#fbfdf9;border:1.5px dashed var(--rule);padding:12px}
+
+.po{border:1.5px solid var(--ink);background:#fff;padding:18px;margin-top:18px}
+.po h3{font:400 26px "Instrument Serif",serif;margin:0 0 6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.li{display:grid;grid-template-columns:1fr 70px 100px;gap:8px;margin-bottom:8px}
+button{font:inherit;font-weight:600;padding:10px 16px;border:1.5px solid var(--ink);background:var(--gold);color:#fff;cursor:pointer}
+@media print{body{background:#fff}main{border:0}.card,.app,h1,.lead,h2,p,.note,button,.noprint{display:none!important}.po{border:0;margin:0}}
+</style>
+</head>
+<body><main>
+<p class="note noprint"><a href="../../fr/">Date d’échéance et pénalités de retard</a> · Bon de commande · <a href="../">English</a></p>
+<h1>Créer un <em>bon de commande</em></h1>
+<p class="lead">Un bon de commande dit au fournisseur exactement ce que vous achetez, à quel prix et pour quand. Renseignez le fournisseur, la date de livraison et vos lignes : les totaux se calculent pendant la saisie, puis imprimez le bon ou enregistrez-le en PDF depuis votre navigateur.</p>
+<div class="card">
+<div class="grid">
+<div><label for="no">N° de bon de commande</label><input id="no" value="BC-0001"></div>
+<div><label for="dt">Date de commande</label><input id="dt" type="date"></div>
+<div><label for="dl">Date de livraison</label><input id="dl" type="date"></div>
+<div><label for="cur">Devise</label><input id="cur" value="EUR" maxlength="3"></div>
+</div>
+<div class="cols" style="margin-top:12px"><div><label for="bu">Acheteur (vous)</label><input id="bu" value="Café du Port"></div><div><label for="ve">Fournisseur</label><input id="ve" value="Fournitures Martin"></div></div>
+<h3 style="font:400 22px 'Instrument Serif',serif;margin:18px 0 6px">Articles</h3>
+<div id="li"></div>
+<div class="grid">
+<div><label for="di">Remise (%)</label><input id="di" type="number" min="0" max="100" step="0.1" value="5"></div>
+<div><label for="tx">TVA (%)</label><input id="tx" type="number" min="0" max="100" step="0.1" value="20"></div>
+</div>
+<div class="po" id="po"></div>
+<p class="noprint"><button onclick="window.print()">Imprimer ou enregistrer en PDF</button></p>
+</div>
+<h2>Ce que doit contenir un bon de commande</h2>
+<p>Le bon de commande est le document de l’acheteur, envoyé avant la livraison. Il porte un numéro unique (le fournisseur le reprend sur sa facture), la date de commande, les coordonnées du fournisseur et de l’acheteur, chaque article avec quantité et prix unitaire, la TVA, le total et la date de livraison. Une fois accepté par le fournisseur, il engage les deux parties : la facture doit reprendre le numéro et les montants du bon.</p>
+<p>Ici la remise est déduite du sous-total avant la TVA, qui porte sur le montant remisé : c’est l’ordre habituel et la règle de la base imposable en TVA.</p>
+<p class="note">Aussi utile : <a href="../../discount-tax/fr/">remise avant ou après TVA</a>, <a href="../../payment-reminders/fr/">calendrier de relance</a>, <a href="../../fr/">date d’échéance</a>.</p>
+<div class="app">
+<p><b>Des bons de commande sur votre téléphone ?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.invoicemaker&amp;hl=fr&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dpurchase-order-fr">Invoice Maker pour Android</a> crée un bon de commande en quelques gestes : choisissez le fournisseur, ajoutez les articles, fixez la date de livraison et partagez un PDF numéroté. La même app fait factures, devis et reçus, et fonctionne hors ligne.</p>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rows=[["Café en grains 1 kg", 20, 14.5], ["Gobelets carton (carton de 500)", 4, 38], ["Lait d’avoine 1 L", 30, 2.2]];
+$("li").innerHTML=rows.map((r,i)=>'<div class="li"><input id="d'+i+'" value="'+r[0]+'"><input id="q'+i+'" type="number" min="0" value="'+r[1]+'"><input id="p'+i+'" type="number" min="0" step="0.01" value="'+r[2]+'"></div>').join("")+'<p class="note" style="margin:0 0 12px">Désignation, quantité, prix unitaire (3 lignes).</p>';
+function calc(items,disc,tax){const sub=items.reduce((s,i)=>s+i.q*i.p,0);let da=sub*disc/100;if(da>sub)da=sub;const t=sub-da;const tv=t*tax/100;return {sub,da,t,tv,total:t+tv}}
+const f2=v=>v.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2});const m=(v,c)=>f2(v)+" "+c;
+function run(){const c=($("cur").value||"EUR").toUpperCase();
+const items=rows.map((_,i)=>({d:$("d"+i).value,q:Math.max(0,parseFloat($("q"+i).value)||0),p:Math.max(0,parseFloat($("p"+i).value)||0)}));
+const disc=Math.max(0,Math.min(100,parseFloat($("di").value)||0)),tax=Math.max(0,Math.min(100,parseFloat($("tx").value)||0));
+const r=calc(items,disc,tax);
+$("po").innerHTML='<h3>BON DE COMMANDE '+esc($("no").value)+'</h3><div class="cols"><div><b>Acheteur</b><br>'+esc($("bu").value)+'</div><div><b>Fournisseur</b><br>'+esc($("ve").value)+'</div></div><p>Date de commande : '+esc($("dt").value||"-")+' · Date de livraison : '+esc($("dl").value||"-")+'</p><table><thead><tr><th>Article</th><th>Qté</th><th>Prix unitaire</th><th>Montant</th></tr></thead><tbody>'+items.map(i=>'<tr><td>'+esc(i.d)+'</td><td>'+i.q+'</td><td>'+f2(i.p)+'</td><td>'+f2(i.q*i.p)+'</td></tr>').join("")+'</tbody></table>'+
+'<div class="row"><span>Sous-total</span><b>'+m(r.sub,c)+'</b></div>'+(disc?'<div class="row"><span>Remise '+disc+' %</span><b>-'+m(r.da,c)+'</b></div>':'')+(tax?'<div class="row"><span>TVA '+tax+' %</span><b>'+m(r.tv,c)+'</b></div>':'')+'<div class="row big"><span>Total</span><b>'+m(r.total,c)+'</b></div>'}
+const td=new Date(),iso=d=>d.toISOString().slice(0,10);$("dt").value=iso(td);$("dl").value=iso(new Date(td.getTime()+14*864e5));
+document.querySelectorAll("input").forEach(e=>e.addEventListener("input",run));run();
+if(typeof module!=="undefined")module.exports={calc};
+</script>
+</body>
+</html>
