@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de fecha de vencimiento de factura e intereses de demora (30, 60 días, fin de mes)</title>
+<meta name="description" content="Calculadora gratis: fecha de vencimiento exacta de una factura (al contado, 30, 60, 90 días, fin de mes), plazo del descuento por pronto pago e intereses de demora. Funciona en tu navegador.">
+<link rel="canonical" href="https://ricco020.github.io/invoice-due-date-calculator/es/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/invoice-due-date-calculator/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/invoice-due-date-calculator/fr/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/invoice-due-date-calculator/de/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/invoice-due-date-calculator/es/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/invoice-due-date-calculator/it/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/invoice-due-date-calculator/pt/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/invoice-due-date-calculator/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16302b;--paper:#f3f7ef;--rule:#bcd3c2;--red:#c2412d;--gold:#a87b1f}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.6 "Work Sans",Georgia,serif;background:var(--paper) repeating-linear-gradient(0deg,transparent 0 31px,#e2ecdf 31px 32px)}
+main{max-width:780px;margin:0 auto;padding:44px 20px 64px;border-left:3px double var(--red);background:linear-gradient(90deg,rgba(243,247,239,.92),rgba(243,247,239,.75))}
+h1{font:400 clamp(34px,6.5vw,54px)/1.02 "Instrument Serif",serif;margin:0 0 14px}
+h1 em{color:var(--red)}
+h2{font:400 30px/1.15 "Instrument Serif",serif;margin:40px 0 8px}
+.lead{max-width:62ch;font-size:18px}
+.card{background:#fff;border:1.5px solid var(--ink);padding:22px 22px 14px;margin:26px 0;box-shadow:0 1px 0 var(--rule),8px 8px 0 -1px var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 18px}
+label{font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:4px}
+input,select{width:100%;font:inherit;padding:9px 10px;border:1.5px solid var(--ink);background:#fbfdf9}
+.out{margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--rule);padding:8px 0}
+.row b{font:500 16px "JetBrains Mono",monospace;text-align:right}
+.big b{color:var(--red);font-size:19px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:400 19px "Instrument Serif",serif}
+.note{font-size:14px;opacity:.85}
+a{color:var(--red)}
+.app{border-left:5px solid var(--gold);padding:8px 0 8px 16px;margin-top:34px}
+</style>
+</head>
+<body><main>
+<h1><em>Vencimiento</em> de factura e intereses de demora</h1>
+<p class="lead">Introduce la fecha de la factura y las condiciones de pago acordadas con tu cliente. Obtienes la fecha de vencimiento exacta, el plazo del descuento por pronto pago si lo hay y los intereses que puedes reclamar si la factura se paga tarde. No se envía nada: el cálculo se hace en tu navegador.</p>
+<div class="card">
+<div class="grid">
+<div><label for="d">Fecha de factura</label><input type="date" id="d"></div>
+<div><label for="t">Condiciones de pago</label>
+<select id="t">
+<option value="0">Al contado (a la vista)</option>
+<option value="15">15 días</option>
+<option value="30" selected>30 días</option>
+<option value="45">45 días</option>
+<option value="60">60 días</option>
+<option value="90">90 días</option>
+<option value="eom">Fin de mes</option>
+<option value="eom30">Fin de mes + 30 días</option>
+<option value="2/10">2 % por pronto pago a 10 días, neto 30 días</option>
+</select></div>
+<div><label for="a">Importe de la factura</label><input type="number" id="a" value="1000" min="0" step="0.01"></div>
+<div><label for="p">Pagada el (opcional)</label><input type="date" id="p"></div>
+<div><label for="r">Interés de demora, % anual</label><input type="number" id="r" value="10.15" min="0" step="0.01"></div>
+</div>
+<div class="out" id="out"></div>
+<p class="note">Interés simple, por día sobre un año de 365 días, desde el día siguiente al vencimiento hasta la fecha de pago (o hoy si no hay fecha de pago).</p>
+</div>
+<h2>Qué significan las condiciones habituales</h2>
+<table>
+<tr><th>Condición</th><th>Vencimiento</th></tr>
+<tr><td>Al contado</td><td>La propia fecha de la factura.</td></tr>
+<tr><td>30 días</td><td>30 días naturales después de la fecha de factura. 15, 45, 60 y 90 días funcionan igual.</td></tr>
+<tr><td>Fin de mes</td><td>El último día del mes de la factura.</td></tr>
+<tr><td>Fin de mes + 30 días</td><td>30 días después del final del mes de la factura.</td></tr>
+<tr><td>2 % pronto pago</td><td>Importe completo a 30 días, pero el cliente puede descontar un 2 % si paga en 10 días.</td></tr>
+</table>
+<h2>¿Cuánto interés de demora se puede cobrar?</h2>
+<p>Entre empresas, la regla europea (Directiva 2011/7/UE) es el tipo de referencia del BCE más al menos 8 puntos, más 40 euros de compensación por cada factura pagada tarde.</p><ul><li><b>España</b> (Ley 3/2004 de lucha contra la morosidad): plazo máximo de 60 días, interés del BCE más 8 puntos y 40 euros por costes de cobro. El Ministerio de Hacienda publica el tipo de cada semestre en el BOE.</li><li><b>México, Colombia y el resto de América Latina</b>: el interés moratorio lo fija el contrato dentro del límite de la ley de cada país. Escríbelo en la factura.</li></ul><p class="note">Esta página es una calculadora, no asesoramiento jurídico.</p>
+<div class="app">
+<p><b>¿Haces la factura en el móvil?</b> <a href="https://play.google.com/store/apps/details?id=com.play3rs.invoicemaker&amp;hl=es&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Ddue-date-es">Invoice Maker para Android</a> pone la fecha de vencimiento y tus condiciones de pago en cada factura, suma IVA y descuentos y la envía en PDF. También hace presupuestos, recibos y órdenes de compra.</p>
+</div>
+<p class="note"><a href="../">Versión en inglés y otras calculadoras</a></p>
+</main>
+<script>
+const D={"loc": "es-ES", "out": {"due": "Vencimiento", "days": "Días desde la fecha de factura", "disc": "Paga a más tardar el {d} para descontar un {p} %", "late_paid": "Días de retraso al pagar", "late_today": "Días de retraso a hoy", "interest": "Intereses al {r} % anual", "total": "Total a reclamar"}};
+const $=id=>document.getElementById(id);
+const iso=d=>d.toISOString().slice(0,10);
+const add=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x};
+const eom=d=>new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0));
+const fmt=d=>d.toLocaleDateString(D.loc,{weekday:'short',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
+const money=v=>v.toLocaleString(D.loc,{minimumFractionDigits:2,maximumFractionDigits:2});
+const sub=(s,o)=>s.replace(/\{(\w)\}/g,(m,k)=>o[k]);
+const today=new Date();$('d').value=iso(new Date(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())));
+function due(d,t){
+ if(t==='eom')return{due:eom(d)};
+ if(t.startsWith('eom'))return{due:add(eom(d),parseInt(t.slice(3),10))};
+ if(t.includes('/'))return{due:add(d,30),disc:add(d,10),pct:parseFloat(t)};
+ return{due:add(d,parseInt(t,10))};
+}
+function run(){
+ const d=new Date($('d').value+'T00:00:00Z');if(isNaN(d))return;
+ const t=$('t').value,amt=parseFloat($('a').value)||0,rate=parseFloat($('r').value)||0;
+ const r=due(d,t);
+ const n=new Date();const ref=$('p').value?new Date($('p').value+'T00:00:00Z'):new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()));
+ const late=Math.max(0,Math.round((ref-r.due)/864e5));
+ const interest=amt*rate/100*late/365;
+ const O=D.out;
+ let h=`<div class="row big"><span>${O.due}</span><b>${fmt(r.due)}</b></div>`;
+ h+=`<div class="row"><span>${O.days}</span><b>${Math.round((r.due-d)/864e5)}</b></div>`;
+ if(r.disc)h+=`<div class="row"><span>${sub(O.disc,{d:fmt(r.disc),p:r.pct})}</span><b>${money(amt*(1-r.pct/100))}</b></div>`;
+ h+=`<div class="row"><span>${$('p').value?O.late_paid:O.late_today}</span><b>${late}</b></div>`;
+ h+=`<div class="row"><span>${sub(O.interest,{r:rate})}</span><b>${money(interest)}</b></div>`;
+ h+=`<div class="row big"><span>${O.total}</span><b>${money(amt+interest)}</b></div>`;
+ $('out').innerHTML=h;
+}
+['d','t','a','p','r'].forEach(i=>$(i).addEventListener('input',run));run();
+</script>
+</body></html>
